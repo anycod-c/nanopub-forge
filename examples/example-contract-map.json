@@ -1,0 +1,9 @@
+{
+  "assertions": "nanopubs",
+  "paper_title": {"nanopub_field": "provenance.source_paper.title"},
+  "paper_year": {"nanopub_field": "provenance.source_paper.year"},
+  "paper_identifiers": {"nanopub_field": "provenance.source_paper.identifiers"},
+  "evidence_anchors": "evidence",
+  "status": "status",
+  "uncertainties": "uncertainties"
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nanopub-forge/result.schema.json",
+  "title": "nanopub-forge result.json",
+  "type": "object",
+  "required": ["case_id", "status", "status_reason", "uncertainties", "changes",
+               "source_meta", "nanopubs", "nanopub_count", "evidence",
+               "quality_summary"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"enum": ["success", "partial", "cannot_determine", "refused"]},
+    "status_reason": {"type": "string"},
+    "uncertainties": {"type": "array", "items": {"type": "string"}},
+    "changes": {"type": "array"},
+    "source_meta": {"type": "object"},
+    "quality_summary": {"type": "object"},
+    "nanopub_count": {"type": "integer", "minimum": 0},
+    "notes_files": {"type": "array", "items": {"type": "string"}},
+    "generated_at": {"type": "string"},
+    "method": {"type": "string"},
+    "nanopubs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["np_id", "assertion", "evidence", "provenance", "quality"],
+        "properties": {
+          "np_id": {"type": "string", "pattern": "^np-[0-9a-f]{12}$"},
+          "assertion": {
+            "type": "object",
+            "required": ["text", "subject", "predicate", "object"],
+            "properties": {
+              "text": {"type": "string", "minLength": 1},
+              "subject": {"type": "string", "minLength": 1},
+              "predicate": {"type": "string", "minLength": 1},
+              "object": {"type": "string", "minLength": 1},
+              "qualifiers": {"type": "array", "items": {"type": "string"}},
+              "negated": {"type": "boolean"}
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "required": ["quote", "page", "evidence_kind"],
+            "properties": {
+              "quote": {"type": "string", "minLength": 6},
+              "page": {"type": "integer", "minimum": 1},
+              "block_id": {"type": ["string", "null"], "pattern": "^p\\d{2,}-b\\d{3}$"},
+              "section": {"type": ["string", "null"]},
+              "evidence_kind": {"enum": ["direct", "inference"]},
+              "supporting_quotes": {"type": "array", "items": {"type": "string"}},
+              "involves_figure_or_table": {"type": ["string", "null"]}
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "required": ["source_paper", "section"],
+            "properties": {
+              "source_paper": {"type": "object"},
+              "section": {"type": ["string", "null"]},
+              "extraction": {"type": "object"}
+            }
+          },
+          "quality": {
+            "type": "object",
+            "required": ["confidence"],
+            "properties": {
+              "confidence": {"enum": ["high", "medium", "low"]},
+              "confidence_basis": {"type": "string"},
+              "granularity_note": {"type": "string"},
+              "flags": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page", "quote"],
+        "properties": {
+          "np_id": {"type": "string"},
+          "page": {"type": "integer", "minimum": 1},
+          "block_id": {"type": ["string", "null"]},
+          "section": {"type": ["string", "null"]},
+          "quote": {"type": "string", "minLength": 1},
+          "evidence_kind": {"type": "string"}
+        }
+      }
+    }
+  }
+}

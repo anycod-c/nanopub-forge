@@ -1,0 +1,35 @@
+{
+  "_template_note": "断言卡模板:复制此结构逐条填写。<...> 为占位;qualifiers/flags 等可空字段给空数组而不是省略。字段定义见 references/field-dictionary.md;谓词见 references/relation-vocab.md;quote 规则见 references/evidence-binding.md。",
+  "np_id": null,
+  "assertion": {
+    "text": "<完整断言句:自足可读,含全部条件/限定;中文任务用中文,数值与术语保留原文>",
+    "subject": "<断言主体,指代已消解为具体名>",
+    "predicate": "<受控词表值:proposes|achieves|outperforms|underperforms|matches|improves|correlates_with|causes|enables|requires|limits|reports|confirms|contradicts|generalizes_to|fails_to|uses|other>",
+    "object": "<断言客体/数值/比较对象>",
+    "qualifiers": ["<条件:数据集/设置/范围/单位>", "<条件2>"],
+    "negated": false
+  },
+  "evidence": {
+    "quote": "<逐字摘录的原文最小充分片段,不改写不拼接>",
+    "page": 0,
+    "block_id": "p00-b000",
+    "section": "<章节号或标题词,可 null>",
+    "evidence_kind": "direct",
+    "supporting_quotes": [],
+    "involves_figure_or_table": null
+  },
+  "provenance": {
+    "source_paper": {
+      "title": "<或引用顶层 source_meta 的同值>",
+      "identifiers": {"arxiv": null, "doi": null}
+    },
+    "section": "<断言所在章节>",
+    "extraction": {"method": "model-read+script-verify", "engine": "<extract_pdf 实际引擎>"}
+  },
+  "quality": {
+    "confidence": "high",
+    "confidence_basis": "<一句话依据,如:数值精确匹配 quote>",
+    "granularity_note": "<拆分决策说明,可选>",
+    "flags": []
+  }
+}

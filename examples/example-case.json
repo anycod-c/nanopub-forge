@@ -1,0 +1,15 @@
+{
+  "case_id": "example-nanopub-001",
+  "_note": "示例 case(自拟,非平台正式案例)。材料为自备论文 fixture(arXiv:1706.03762v7,Attention Is All You Need,本地 PDF)。output_contract 为示意形态;正式案例的字段以运行时 /input/case.json 为准,由 contract_map 显式对接。",
+  "material": "自备论文 PDF(示例运行时路径:fixtures/paper-a-transformer.pdf;评测时为 /input 下案例注入材料)",
+  "task_summary": "把论文关键结论拆成原子断言,为每条断言绑定最小证据与原文位置,记录来源元数据,导出机器可读结构。",
+  "output_contract": {
+    "assertions": "array",
+    "paper_title": "string",
+    "paper_year": "integer",
+    "paper_identifiers": "object",
+    "evidence_anchors": "array",
+    "status": "string",
+    "uncertainties": "array"
+  }
+}
